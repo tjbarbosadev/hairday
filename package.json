@@ -6,9 +6,9 @@
     "server": "json-server --watch db.json --port 3333"
   },
   "keywords": [],
-  "author": "",
+  "author": "Thiago Barbosa",
   "license": "ISC",
-  "description": "",
+  "description": "Aplicação Web para agendamento de barbearia",
   "devDependencies": {
     "json-server": "^1.0.0-alpha.21"
   }
