@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { scheduleNew } from '../../services/schedule-new';
 
 const form = document.querySelector('form');
 const selectedDate = document.getElementById('date');
@@ -9,7 +10,7 @@ const actualDate = dayjs().format('YYYY-MM-DD');
 selectedDate.value = actualDate;
 selectedDate.min = actualDate;
 
-form.onsubmit = (e) => {
+form.onsubmit = async (e) => {
   e.preventDefault();
 
   try {
@@ -30,7 +31,7 @@ form.onsubmit = (e) => {
     // id generator
     const id = new Date().getTime();
 
-    console.log({
+    await scheduleNew({
       id,
       name,
       when,
