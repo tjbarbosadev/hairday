@@ -34,7 +34,7 @@ export function schedulesShow({ dailySchedules }) {
 
       if (hour <= 12) {
         periodMorning.append(li);
-      } else if (hour <= 18) {
+      } else if (hour <= 17) {
         periodAfternoon.append(li);
       } else {
         periodNight.append(li);

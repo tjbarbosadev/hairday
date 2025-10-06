@@ -10,10 +10,8 @@ export function hoursLoad({ date, dailySchedules }) {
 
   // obtain all occupied schedules
   const unavailableHours = dailySchedules.map((schedule) =>
-    dayjs(schedule.when).format('HH:mm'),
+    dayjs(schedule.when).format('H:mm'),
   );
-
-  console.log(unavailableHours);
 
   // load hours and availability
   const opening = openingHours.map((hour) => {

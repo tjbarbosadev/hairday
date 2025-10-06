@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import { scheduleNew } from '../../services/schedule-new';
+import { schedulesDay } from '../schedules/load';
 
 const form = document.querySelector('form');
 const selectedDate = document.getElementById('date');
@@ -36,6 +37,10 @@ form.onsubmit = async (e) => {
       name,
       when,
     });
+
+    // reload and clear form
+    await schedulesDay();
+    clientName.value = '';
   } catch (error) {
     console.log(error);
   }
