@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import { openingHours } from '../../utils/opening-hours.js';
+import { hoursClick } from './hours-click.js';
 
 const hours = document.querySelector('#hours');
 
@@ -13,8 +14,6 @@ export function hoursLoad({ date }) {
       hour,
       available: isHourPast,
     };
-
-    console.log(hourAvailability);
 
     return hourAvailability;
   });
@@ -33,10 +32,10 @@ export function hoursLoad({ date }) {
     if (hour === '13:00') hourHeaderAdd('Tarde');
     if (hour === '18:00') hourHeaderAdd('Noite');
 
-    console.log(li);
-
     hours.append(li);
   });
+
+  hoursClick();
 }
 
 function hourHeaderAdd(title) {
