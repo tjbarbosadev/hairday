@@ -29,8 +29,20 @@ export function hoursLoad({ date }) {
     li.setAttribute('data-period', 'morning');
     li.setAttribute('value', hour);
 
+    if (hour === '9:00') hourHeaderAdd('Manhã');
+    if (hour === '13:00') hourHeaderAdd('Tarde');
+    if (hour === '18:00') hourHeaderAdd('Noite');
+
     console.log(li);
 
     hours.append(li);
   });
+}
+
+function hourHeaderAdd(title) {
+  const header = document.createElement('li');
+  header.classList.add('hour-period');
+  header.textContent = title;
+
+  hours.append(header);
 }
