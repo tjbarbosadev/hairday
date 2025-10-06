@@ -32,8 +32,6 @@ export function schedulesShow({ dailySchedules }) {
 
       const hour = dayjs(schedule.when).hour();
 
-      console.log(hour);
-
       if (hour <= 12) {
         periodMorning.append(li);
       } else if (hour <= 18) {

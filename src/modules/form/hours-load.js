@@ -4,18 +4,27 @@ import { hoursClick } from './hours-click.js';
 
 const hours = document.querySelector('#hours');
 
-export function hoursLoad({ date }) {
+export function hoursLoad({ date, dailySchedules }) {
   // clear hours html
   hours.innerHTML = '';
+
+  // obtain all occupied schedules
+  const unavailableHours = dailySchedules.map((schedule) =>
+    dayjs(schedule.when).format('HH:mm'),
+  );
+
+  console.log(unavailableHours);
 
   // load hours and availability
   const opening = openingHours.map((hour) => {
     const [scheduleHour] = hour.split(':');
 
-    const isHourPast = dayjs(date).add(scheduleHour, 'hour').isAfter(dayjs());
+    const isHourPast = dayjs(date).add(scheduleHour, 'hour').isBefore(dayjs());
+    const available = !unavailableHours.includes(hour) && !isHourPast;
+
     const hourAvailability = {
       hour,
-      available: isHourPast,
+      available,
     };
 
     return hourAvailability;

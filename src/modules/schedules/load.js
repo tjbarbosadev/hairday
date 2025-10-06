@@ -11,7 +11,7 @@ export async function schedulesDay() {
   const dailySchedules = await scheduleFetch({ date });
 
   // load available hours
-  hoursLoad({ date });
+  hoursLoad({ date, dailySchedules });
 
   // load schedules
   schedulesShow({ dailySchedules });
