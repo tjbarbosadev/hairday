@@ -5,6 +5,9 @@ import { hoursClick } from './hours-click.js';
 const hours = document.querySelector('#hours');
 
 export function hoursLoad({ date }) {
+  // clear hours html
+  hours.innerHTML = '';
+
   // load hours and availability
   const opening = openingHours.map((hour) => {
     const [scheduleHour] = hour.split(':');
